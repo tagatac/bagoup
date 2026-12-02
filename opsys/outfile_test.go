@@ -34,14 +34,14 @@ func TestTxtFile(t *testing.T) {
 
 	// Write message
 	assert.NilError(t, rwOF.WriteMessage("test message\n"))
-	assert.Error(t, roOF.WriteMessage("test message\n"), "write testfile.txt: file handle is read only")
+	assert.Error(t, roOF.WriteMessage("test message\n"), "write /testfile.txt: file handle is read only")
 
 	// Write attachment
 	embedded, err := rwOF.WriteAttachment("tennisballs.jpeg")
 	assert.NilError(t, err)
 	assert.Equal(t, embedded, false)
 	embedded, err = roOF.WriteAttachment("tennisballs.jpeg")
-	assert.Error(t, err, "write testfile.txt: file handle is read only")
+	assert.Error(t, err, "write /testfile.txt: file handle is read only")
 	assert.Equal(t, embedded, false)
 
 	// Stage (no-op) and close the text file

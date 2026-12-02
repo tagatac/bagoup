@@ -5,21 +5,21 @@ go 1.26.0
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
 	github.com/Masterminds/semver/v3 v3.5.0
-	github.com/SebastiaanKlippert/go-wkhtmltopdf v1.9.3
+	github.com/SebastiaanKlippert/go-wkhtmltopdf v1.9.4
 	github.com/elulcao/progress-bar v0.1.7
 	github.com/emersion/go-vcard v0.1.0
 	github.com/google/go-cmp v0.7.0
 	github.com/jessevdk/go-flags v1.6.1
-	github.com/mattn/go-sqlite3 v1.14.52
-	github.com/spf13/afero v1.15.0
+	github.com/mattn/go-sqlite3 v1.14.53
+	github.com/spf13/afero v1.16.1
 	github.com/tagatac/go-typedstream v1.0.0
 	github.com/tagatac/gorecurcopy v1.1.0
 	go.uber.org/mock v0.6.0
-	golang.org/x/sync v0.24.0
+	golang.org/x/sync v0.25.0
 	gotest.tools/v3 v3.5.2
 )
 
 require (
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )

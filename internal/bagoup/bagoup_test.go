@@ -456,7 +456,7 @@ func TestBagoup(t *testing.T) {
 					osMock.EXPECT().Create(tildeexpansionAbs).Return(rofs.Open("dummy")),
 				)
 			},
-			wantErr: "write out tilde expansion file: write dummy: file handle is read only",
+			wantErr: "write out tilde expansion file: write /dummy: file handle is read only",
 		},
 		{
 			msg: "start profiling error",

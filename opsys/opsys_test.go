@@ -34,20 +34,19 @@ func TestFileAccess(t *testing.T) {
 				assert.NilError(t, err)
 			},
 		},
-		//Uncomment this when https://github.com/spf13/afero/issues/150 is resolved.
-		// {
-		// 	msg: "no access",
-		// 	setupFS: func(fs afero.Fs) {
-		// 		_, err := fs.Create("testfile")
-		// 		assert.NilError(t, err)
-		// 		err = fs.Chmod("testfile", 0000)
-		// 		assert.NilError(t, err)
-		// 	},
-		// 	wantErr: `open file "testfile": permissions`,
-		// },
+		{
+			msg: "no access",
+			setupFS: func(fs afero.Fs) {
+				_, err := fs.Create("testfile")
+				assert.NilError(t, err)
+				err = fs.Chmod("testfile", 0000)
+				assert.NilError(t, err)
+			},
+			wantErr: `open testfile: permission denied`,
+		},
 		{
 			msg:     "file doesn't exist",
-			wantErr: "open testfile: file does not exist",
+			wantErr: "open /testfile: file does not exist",
 		},
 	}
 
@@ -237,7 +236,7 @@ END:VCARD
 		},
 		{
 			msg:     "no contacts file",
-			wantErr: `open contacts.vcf: file does not exist`,
+			wantErr: `open /contacts.vcf: file does not exist`,
 		},
 		{
 			msg: "bad vcard file",
@@ -329,7 +328,7 @@ func TestReadFile(t *testing.T) {
 	t.Run("read failure", func(t *testing.T) {
 		testOS := NewOS(afero.NewMemMapFs(), nil, "")
 		_, err := testOS.ReadFile("nonexistentfile")
-		assert.Error(t, err, "open nonexistentfile: file does not exist")
+		assert.Error(t, err, "open /nonexistentfile: file does not exist")
 	})
 }
 
@@ -413,7 +412,7 @@ func TestCopyFile(t *testing.T) {
 		},
 		{
 			msg:     "source file does not exist",
-			wantErr: "open testfile.txt: file does not exist",
+			wantErr: "open /testfile.txt: file does not exist",
 		},
 		{
 			msg: "read only filesystem",
