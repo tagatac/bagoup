@@ -104,9 +104,6 @@ Application Options:
                           iMessage and SMS) into a single file
   -p, --pdf               Export text and images to PDF files (requires full
                           disk access)
-  -w, --wkhtml            Use wkhtmltopdf instead of weasyprint to generate
-                          PDFs (requires wkhtmltopdf executable to be on the
-                          system path - https://wkhtmltopdf.org/)
       --include-ppa       Include plugin payload attachments (e.g. link
                           previews) in generated PDFs
   -a, --copy-attachments  Copy attachments to the same folder as the chat which

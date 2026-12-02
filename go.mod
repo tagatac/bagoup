@@ -5,7 +5,6 @@ go 1.26.0
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
 	github.com/Masterminds/semver/v3 v3.5.0
-	github.com/SebastiaanKlippert/go-wkhtmltopdf v1.9.4
 	github.com/elulcao/progress-bar v0.1.7
 	github.com/emersion/go-vcard v0.1.0
 	github.com/google/go-cmp v0.7.0

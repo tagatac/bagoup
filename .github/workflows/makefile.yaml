@@ -40,19 +40,6 @@ jobs:
       if: runner.os == 'Linux'
       run: make bin/bagoup
 
-    - name: Install wkhtmltopdf (macOS)
-      if: runner.os == 'macOS'
-      run: |
-        gh release download 0.12.6-2 --repo wkhtmltopdf/packaging --pattern "wkhtmltox-0.12.6-2.macos-cocoa.pkg"
-        sudo installer -pkg wkhtmltox-0.12.6-2.macos-cocoa.pkg -target /
-
-    - name: Install wkhtmltopdf (Linux)
-      if: runner.os == 'Linux'
-      run: |
-        gh release download 0.12.6.1-3 --repo wkhtmltopdf/packaging --pattern "wkhtmltox_0.12.6.1-3.jammy_amd64.deb"
-        sudo apt-get update -y
-        sudo apt-get install -y ./wkhtmltox_0.12.6.1-3.jammy_amd64.deb
-
     - name: Test
       run: make test
 
@@ -73,8 +60,9 @@ jobs:
       if: runner.os == 'Linux'
       run: |
         pipx install weasyprint
+        sudo apt-get update -y
         sudo apt-get install -y fonts-noto-color-emoji poppler-utils ghostscript
-        gh release download --repo ImageMagick/ImageMagick --pattern "ImageMagick-*-gcc-x86_64.AppImage" --output magick
+        gh release download --repo ImageMagick/ImageMagick --pattern "ImageMagick-*-x86_64.AppImage" --output magick
         chmod +x magick
         sudo mv magick /usr/local/bin/magick
 

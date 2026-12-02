@@ -15,7 +15,6 @@ import (
 
 	"github.com/tagatac/bagoup/v2/chatdb"
 	"github.com/tagatac/bagoup/v2/opsys"
-	"github.com/tagatac/bagoup/v2/opsys/pdfgen"
 )
 
 const (
@@ -82,15 +81,7 @@ func (cfg *configuration) writeChunk(job writeJob, c *counts) error {
 	}()
 	var outFile opsys.OutFile
 	if cfg.Options.OutputPDF {
-		if cfg.Options.UseWkhtmltopdf {
-			pdfg, err := pdfgen.NewPDFGenerator(chatFile)
-			if err != nil {
-				return fmt.Errorf("create PDF generator: %w", err)
-			}
-			outFile = cfg.OS.NewWkhtmltopdfFile(job.entityName, chatFile, pdfg, cfg.Options.IncludePPA)
-		} else {
-			outFile = cfg.OS.NewWeasyPrintFile(job.entityName, chatFile, cfg.Options.IncludePPA)
-		}
+		outFile = cfg.OS.NewWeasyPrintFile(job.entityName, chatFile, cfg.Options.IncludePPA)
 	} else {
 		outFile = cfg.OS.NewTxtOutFile(chatFile)
 	}

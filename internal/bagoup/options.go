@@ -14,7 +14,6 @@ type (
 		Timezone        string   `long:"timezone" description:"Timezone for message timestamps, e.g. \"America/New_York\" or \"UTC\"" default:"Local"`
 		SeparateChats   bool     `long:"separate-chats" description:"Do not merge chats with the same contact (e.g. iMessage and SMS) into a single file"`
 		OutputPDF       bool     `short:"p" long:"pdf" description:"Export text and images to PDF files (requires full disk access)"`
-		UseWkhtmltopdf  bool     `short:"w" long:"wkhtml" description:"Use wkhtmltopdf instead of weasyprint to generate PDFs (requires wkhtmltopdf executable to be on the system path - https://wkhtmltopdf.org/)"`
 		IncludePPA      bool     `long:"include-ppa" description:"Include plugin payload attachments (e.g. link previews) in generated PDFs"`
 		CopyAttachments bool     `short:"a" long:"copy-attachments" description:"Copy attachments to the same folder as the chat which included them (requires full disk access)"`
 		PreservePaths   bool     `short:"r" long:"preserve-paths" description:"When copying attachments, preserve the full path instead of co-locating them with the chats which included them"`
@@ -33,9 +32,6 @@ type (
 )
 
 func ValidateOptions(opts Options) error {
-	if opts.UseWkhtmltopdf && !opts.OutputPDF {
-		return errors.New("the --wkhtml flag requires the --pdf flag")
-	}
 	if opts.IncludePPA && !opts.OutputPDF {
 		return errors.New("the --include-ppa flag requires the --pdf flag")
 	}

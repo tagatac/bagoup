@@ -37,7 +37,6 @@ example: bin/bagoup
 	rm -vrf $(EXAMPLE_EXPORTS_DIR)
 	bin/bagoup $(EXAMPLE_EXPORTS_FLAGS) --export-path $(EXAMPLE_EXPORTS_DIR)/messages-export
 	bin/bagoup $(EXAMPLE_EXPORTS_FLAGS) $(EXAMPLE_EXPORTS_PDFFLAGS) --export-path $(EXAMPLE_EXPORTS_DIR)/messages-export-pdf
-	bin/bagoup $(EXAMPLE_EXPORTS_FLAGS) $(EXAMPLE_EXPORTS_PDFFLAGS) --wkhtml --export-path $(EXAMPLE_EXPORTS_DIR)/messages-export-wkhtmltopdf
 
 from-archive:
 	BAGOUP_VERSION=$(shell pwd | sed 's/.*bagoup-//g') make build

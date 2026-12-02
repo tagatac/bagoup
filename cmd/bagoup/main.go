@@ -41,9 +41,8 @@ var _version string
 func main() {
 	defer func() {
 		if r := recover(); r != nil {
-			if e, ok := r.(error); ok {
-				slog.Error(e.Error())
-			}
+			slog.Error(fmt.Sprint(r))
+			os.Exit(1)
 		}
 	}()
 
