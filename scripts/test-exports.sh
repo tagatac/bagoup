@@ -42,13 +42,11 @@ rm -rf "$TEST_EXPORTS_DIR"
 mkdir -p "$TEST_EXPORTS_DIR"
 bin/bagoup $EXAMPLE_EXPORTS_FLAGS --export-path $TEST_EXPORTS_DIR/messages-export
 bin/bagoup $EXAMPLE_EXPORTS_FLAGS $EXAMPLE_EXPORTS_PDFFLAGS --export-path $TEST_EXPORTS_DIR/messages-export-pdf
-bin/bagoup $EXAMPLE_EXPORTS_FLAGS $EXAMPLE_EXPORTS_PDFFLAGS --wkhtml --export-path $TEST_EXPORTS_DIR/messages-export-wkhtmltopdf
 
 echo "==> Comparing text export"
 diff "$EXAMPLE_EXPORTS_DIR/messages-export/$EXAMPLE_EXPORT_FILE.txt" \
      "$TEST_EXPORTS_DIR/messages-export/$EXAMPLE_EXPORT_FILE.txt"
 
 compare_pdf "messages-export-pdf/$EXAMPLE_EXPORT_FILE.pdf"
-compare_pdf "messages-export-wkhtmltopdf/$EXAMPLE_EXPORT_FILE.pdf"
 
 echo "==> All exports match"

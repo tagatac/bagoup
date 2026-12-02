@@ -187,10 +187,12 @@ func (cfg *configuration) setupLogging() (func(), error) {
 	return func() {
 		err := logFile.Close()
 		log.SetOutput(w)
-		slog.Error("failed to close log file",
-			"log file", logFile.Name(),
-			"err", err,
-		)
+		if err != nil {
+			slog.Error("failed to close log file",
+				"log file", logFile.Name(),
+				"err", err,
+			)
+		}
 	}, nil
 }
 

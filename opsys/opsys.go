@@ -20,7 +20,6 @@ import (
 	"github.com/Masterminds/semver/v3"
 	"github.com/emersion/go-vcard"
 	"github.com/spf13/afero"
-	"github.com/tagatac/bagoup/v2/opsys/pdfgen"
 	"github.com/tagatac/bagoup/v2/opsys/scall"
 	"github.com/tagatac/gorecurcopy"
 )
@@ -56,12 +55,10 @@ type (
 		// GetOpenFilesLimit gets the current limit on the number of open files.
 		GetOpenFilesLimit() (int, error)
 		// SetOpenFilesLimit sets the open files limit to the given value to
-		// accommodate wkhtmltopdf:
-		// https://github.com/wkhtmltopdf/wkhtmltopdf/issues/3081#issue-172083214
+		// accommodate PDF generation with many embedded images.
 		SetOpenFilesLimit(n int) error
 		NewTxtOutFile(afero.File) OutFile
 		NewWeasyPrintFile(entityName string, chatFile afero.File, includePPA bool) OutFile
-		NewWkhtmltopdfFile(entityName string, chatFile afero.File, pdfg pdfgen.PDFGenerator, includePPA bool) OutFile
 	}
 
 	opSys struct {

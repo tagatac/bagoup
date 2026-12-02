@@ -18,7 +18,6 @@ import (
 	vcard "github.com/emersion/go-vcard"
 	afero "github.com/spf13/afero"
 	opsys "github.com/tagatac/bagoup/v2/opsys"
-	pdfgen "github.com/tagatac/bagoup/v2/opsys/pdfgen"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -275,20 +274,6 @@ func (m *MockOS) NewWeasyPrintFile(entityName string, chatFile afero.File, inclu
 func (mr *MockOSMockRecorder) NewWeasyPrintFile(entityName, chatFile, includePPA any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewWeasyPrintFile", reflect.TypeOf((*MockOS)(nil).NewWeasyPrintFile), entityName, chatFile, includePPA)
-}
-
-// NewWkhtmltopdfFile mocks base method.
-func (m *MockOS) NewWkhtmltopdfFile(entityName string, chatFile afero.File, pdfg pdfgen.PDFGenerator, includePPA bool) opsys.OutFile {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "NewWkhtmltopdfFile", entityName, chatFile, pdfg, includePPA)
-	ret0, _ := ret[0].(opsys.OutFile)
-	return ret0
-}
-
-// NewWkhtmltopdfFile indicates an expected call of NewWkhtmltopdfFile.
-func (mr *MockOSMockRecorder) NewWkhtmltopdfFile(entityName, chatFile, pdfg, includePPA any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewWkhtmltopdfFile", reflect.TypeOf((*MockOS)(nil).NewWkhtmltopdfFile), entityName, chatFile, pdfg, includePPA)
 }
 
 // Open mocks base method.

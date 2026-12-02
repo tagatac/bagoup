@@ -156,8 +156,8 @@ func (f *pdfFile) WriteAttachment(attPath string) (bool, error) {
 }
 
 // urlEscapeFilePath escapes the path parts of a file path, so that it can be
-// used as a URL in wkhtmltopdf. Notably, it does not escape the separator.
-// See https://github.com/wkhtmltopdf/wkhtmltopdf/issues/4406 for more info.
+// used as an image URL in the generated HTML. Notably, it does not escape the
+// separator.
 func urlEscapeFilePath(path string) string {
 	parts := strings.Split(path, string(filepath.Separator))
 	for i, part := range parts {

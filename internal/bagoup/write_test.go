@@ -145,7 +145,6 @@ func TestWriteChunk(t *testing.T) {
 		msg             string
 		job             writeJob
 		pdf             bool
-		wkhtml          bool
 		copyAttachments bool
 		preservePaths   bool
 		setupMocks      func(*mock_chatdb.MockChatDB, *mock_opsys.MockOS, *mock_imgconv.MockImgConverter, *mock_opsys.MockOutFile)
@@ -188,36 +187,6 @@ func TestWriteChunk(t *testing.T) {
 				gomock.InOrder(
 					osMock.EXPECT().Create("messages-export/friend/iMessage;-;friend@gmail.com;;;iMessage;-;friend@hotmail.com.pdf").Return(chatFile, nil),
 					osMock.EXPECT().NewWeasyPrintFile("friend", chatFile, false).Return(ofMock),
-					dbMock.EXPECT().GetMessage(1, nil).Return("message1", true, nil),
-					ofMock.EXPECT().WriteMessage("message1"),
-					dbMock.EXPECT().GetMessage(2, nil).Return("message2", true, nil),
-					ofMock.EXPECT().WriteMessage("message2"),
-					osMock.EXPECT().FileExist("attachment1.heic").Return(true, nil),
-					icMock.EXPECT().ConvertHEIC("attachment1.heic").Return("attachment1.jpeg", nil),
-					ofMock.EXPECT().WriteAttachment("attachment1.jpeg").Return(true, nil),
-					osMock.EXPECT().FileExist("attachment2.jpeg").Return(true, nil),
-					icMock.EXPECT().ConvertHEIC("attachment2.jpeg").Return("attachment2.jpeg", nil),
-					ofMock.EXPECT().WriteAttachment("attachment2.jpeg").Return(true, nil),
-					ofMock.EXPECT().Name().Return("messages-export/friend/iMessage;-;friend@gmail.com;;;iMessage;-;friend@hotmail.com.pdf"),
-					ofMock.EXPECT().ReferenceAttachment("att3transfer.png"),
-					ofMock.EXPECT().Stage(),
-					osMock.EXPECT().GetOpenFilesLimit().Return(256, nil),
-					ofMock.EXPECT().Flush(),
-				)
-			},
-			wantJPGs:     2,
-			wantEmbedded: 2,
-			wantConv:     1,
-		},
-		{
-			msg:    "wkhtmltopdf export",
-			job:    pdfJob,
-			pdf:    true,
-			wkhtml: true,
-			setupMocks: func(dbMock *mock_chatdb.MockChatDB, osMock *mock_opsys.MockOS, icMock *mock_imgconv.MockImgConverter, ofMock *mock_opsys.MockOutFile) {
-				gomock.InOrder(
-					osMock.EXPECT().Create("messages-export/friend/iMessage;-;friend@gmail.com;;;iMessage;-;friend@hotmail.com.pdf").Return(chatFile, nil),
-					osMock.EXPECT().NewWkhtmltopdfFile("friend", chatFile, gomock.Any(), false).Return(ofMock),
 					dbMock.EXPECT().GetMessage(1, nil).Return("message1", true, nil),
 					ofMock.EXPECT().WriteMessage("message1"),
 					dbMock.EXPECT().GetMessage(2, nil).Return("message2", true, nil),
@@ -707,7 +676,6 @@ func TestWriteChunk(t *testing.T) {
 				Options: Options{
 					ExportPath:      "messages-export",
 					OutputPDF:       tt.pdf,
-					UseWkhtmltopdf:  tt.wkhtml,
 					CopyAttachments: tt.copyAttachments,
 					PreservePaths:   tt.preservePaths,
 				},
