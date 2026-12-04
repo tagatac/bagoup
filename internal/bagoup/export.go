@@ -60,9 +60,16 @@ func (cfg *configuration) runPool(ctx context.Context, jobs []writeJob) error {
 	g, gCtx := errgroup.WithContext(allDoneCtx)
 	var mu sync.Mutex
 	var done int
-	for range max(1, runtime.NumCPU()-1) {
+	// At least 2 workers, so that one failing job does not stall the pool on single- and dual-core
+	// machines (and so that the unit tests can rely on concurrent jobs).
+	for range max(2, runtime.NumCPU()-1) {
 		g.Go(func() error {
 			for {
+				// select chooses randomly among ready cases, so check for cancellation first to
+				// avoid starting new jobs after another worker has failed.
+				if gCtx.Err() != nil {
+					return nil
+				}
 				select {
 				case job := <-jobsCh:
 					c := newCounts()

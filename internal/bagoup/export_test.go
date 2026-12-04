@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/spf13/afero"
 	"github.com/tagatac/bagoup/v2/chatdb"
@@ -393,6 +394,10 @@ func TestExportChats(t *testing.T) {
 			setupMocks: func(dbMock *mock_chatdb.MockChatDB, osMock *mock_opsys.MockOS, ofMocks []*mock_opsys.MockOutFile) {
 				chatFile1, _ := afero.NewMemMapFs().Create("testfile1")
 				chatFile2, _ := afero.NewMemMapFs().Create("testfile2")
+				// Job 1 fails only after job 2 has flushed, so that both jobs deterministically run
+				// before the errgroup cancels the pool. This relies on runPool always having at least
+				// 2 workers.
+				job2Flushed := make(chan struct{})
 				gomock.InOrder(
 					dbMock.EXPECT().GetAttachmentPaths(nil),
 					dbMock.EXPECT().GetChats(nil).Return([]chatdb.EntityChats{
@@ -410,14 +415,24 @@ func TestExportChats(t *testing.T) {
 					osMock.EXPECT().Create("messages-export/a/g1.txt").Return(chatFile1, nil),
 					osMock.EXPECT().NewTxtOutFile(chatFile1).Return(ofMocks[0]),
 					ofMocks[0].EXPECT().Stage(),
-					ofMocks[0].EXPECT().Flush().Return(errors.New("error from job 1")),
+					ofMocks[0].EXPECT().Flush().DoAndReturn(func() error {
+						select {
+						case <-job2Flushed:
+						case <-time.After(5 * time.Second):
+							return errors.New("timed out waiting for job 2")
+						}
+						return errors.New("error from job 1")
+					}),
 					ofMocks[0].EXPECT().Name().Return("messages-export/a/g1.txt"),
 				)
 				gomock.InOrder(
 					osMock.EXPECT().Create("messages-export/b/g2.txt").Return(chatFile2, nil),
 					osMock.EXPECT().NewTxtOutFile(chatFile2).Return(ofMocks[1]),
 					ofMocks[1].EXPECT().Stage(),
-					ofMocks[1].EXPECT().Flush(),
+					ofMocks[1].EXPECT().Flush().DoAndReturn(func() error {
+						close(job2Flushed)
+						return nil
+					}),
 				)
 			},
 			wantErr: `flush chat file "messages-export/a/g1.txt" to disk: error from job 1`,
