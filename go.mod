@@ -9,7 +9,7 @@ require (
 	github.com/emersion/go-vcard v0.1.0
 	github.com/google/go-cmp v0.7.0
 	github.com/jessevdk/go-flags v1.6.1
-	github.com/mattn/go-sqlite3 v1.14.53
+	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/spf13/afero v1.16.1
 	github.com/tagatac/go-typedstream v1.0.0
 	github.com/tagatac/gorecurcopy v1.1.0
@@ -19,6 +19,6 @@ require (
 )
 
 require (
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
